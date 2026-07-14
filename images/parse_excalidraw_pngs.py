@@ -198,15 +198,13 @@ def crop(image: Image.Image, x: int, y: int, width: int, height: int) -> Image.I
     return cropped
 
 
-def process_box(rect: dict, text: dict, image: Image.Image, output_dir: Path, key_color_rgb: tuple, bg_rgb: tuple | None, theme: str | None, canvas_bounds: dict, image_size: tuple[int, int], i: int, dry_run: bool = False):
+def process_box(rect: dict, text: dict, cleaned_image: Image.Image, output_dir: Path, theme: str | None, canvas_bounds: dict, image_size: tuple[int, int], i: int, dry_run: bool = False):
     """
-    Crop, clean, and save one box from the source image.
+    Crop and save one box from a pre-cleaned image.
 
     :param rect: excalidraw rectangle element defining the crop region
     :param text: excalidraw text element bound to the rectangle; its content becomes the output filename
-    :param image: full source image (cropping happens here, not on a pre-cropped image)
-    :param key_color_rgb: the metadata color to remove from the cropped output
-    :param bg_rgb: detected background color, used as fill when replacing key_color; transparent if None
+    :param cleaned_image: full image with key-color already removed
     :param theme: "dark" or "light", appended as a suffix to the output filename; omitted if None
     :param canvas_bounds: excalidraw canvas bounding box, used to map canvas coords to pixel coords
     :param i: 1-based index used as fallback filename and log prefix
@@ -229,14 +227,8 @@ def process_box(rect: dict, text: dict, image: Image.Image, output_dir: Path, ke
         return
 
     try:
-        output_img = crop(image, x, y, w, h)
-
-        bg_rgba = (*bg_rgb, 255) if bg_rgb else (0, 0, 0, 0)
-        output_img = replace_color(output_img, key_color_rgb, bg_rgba, hue_tolerance=10)
-
-        output_img = output_img.convert("RGBA")
-        output_img.save(output_file)
-        print(f"    - saved output_file {output_file}")
+        crop(cleaned_image, x, y, w, h).save(output_file)
+        print(f"    - saved {output_file}")
     except Exception as e:
         print(f"    - Error processing {output_file}: {e}")
 
@@ -269,8 +261,11 @@ def process_boxes(json_path: Path, image_path: Path, output_dir: Path, key_color
         print("No boxes found.")
         return
 
+    bg_rgba = (*bg_rgb, 255) if bg_rgb else (0, 0, 0, 0)
+    cleaned_image = replace_color(image, key_color_rgb, bg_rgba, hue_tolerance=10)
+
     for i, (rect, text) in enumerate(boxes_and_text, 1):
-        process_box(rect, text, image, output_dir, key_color_rgb, bg_rgb, theme, canvas_bounds, image_size, i, dry_run)
+        process_box(rect, text, cleaned_image, output_dir, theme, canvas_bounds, image_size, i, dry_run)
 
 
 def main():
