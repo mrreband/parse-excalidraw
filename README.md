@@ -1,23 +1,40 @@
 # parse-excalidraw
 
-render, parse, and crop images from Excalidraw files
+*render, parse, and crop images from Excalidraw files*
 
-## Workflow
+## workflow
 
-1. define a unique color to use for metadata (e.g., #9c36b5)
+1. define a unique color to use for metadata (default = excalidraw purple `#9c36b5`)
 2. in excalidraw, draw a rectangle around each region to make an image
 3. add and bind text to each rectangle, put it in the top left, not overlapping any content
-3. save the `.excalidraw` file to `images/<project>/` (see `images/example/`)
-4. make a one-line `images/<project>/<project>.sh` and run it:
+4. save the `.excalidraw` file to `images/<project>/` (see `images/example/`)
+5. make a one-line `images/<project>/<project>.sh` and run it:
    ```sh
    bash ../render_and_parse.sh <file>.excalidraw
    ```
 
-rendered pngs land next to the `.excalidraw` file; cropped outputs land in `images/<project>/parsed/`.
+> rendered pngs land next to the `.excalidraw` file; cropped outputs land in `images/<project>/parsed/`
+
+> [example diagram with output](images/example/README.md)
 
 ---
 
-## `render-excalidraw/`
+## scripts
+
+### `images/render_and_parse.sh`
+
+run all three scripts in sequence:
+1. [render dark + light pngs](#render-excalidrawrendermjs)
+2. [parse each png](#parse-excalidrawparse_excalidraw_pngspy)
+3. [make preview.md](#parse-excalidrawmake_previewpy)
+
+```sh
+cd images/<project> && bash ../render_and_parse.sh <file>.excalidraw
+```
+
+---
+
+### `render-excalidraw/render.mjs`
 
 export `.excalidraw` to png via nodejs `@excalidraw/utils`
 
@@ -25,24 +42,20 @@ export `.excalidraw` to png via nodejs `@excalidraw/utils`
 node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
 ```
 
----
+### `parse-excalidraw/parse_excalidraw_pngs.py`
 
-## `parse-excalidraw/`
-
-parse `.excalidraw` json + a png (exported by render-excalidraw) to find the key-colored rectangles and crop them to `parsed/`.
+parse `.excalidraw` json + a png (exported by render-excalidraw) to find the key-colored rectangles and crop them to `parsed/`
 
 ```sh
 cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--color #9c36b5]
 ```
 
----
+### `parse-excalidraw/make_preview.py`
 
-## `images/render_and_parse.sh`
-
-orchestrates both steps: renders dark + light pngs, then parses each. Called from within a project subfolder.
+make a preview.md with <picture> theme-switching HTML for dark/light image pairs in `rendered/` and `parsed/`
 
 ```sh
-cd images/<project> && bash ../render_and_parse.sh <file>.excalidraw
+cd parse-excalidraw && uv run python make_preview.py
 ```
 
 ---
