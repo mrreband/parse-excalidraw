@@ -4,7 +4,7 @@
 
 ## workflow
 
-1. define a unique color to use for metadata (default = excalidraw "grape" `#9c36b5`)
+1. define a unique color to use for metadata (default ![grape.png](images/example/rendered/grape.png) excalidraw "grape" `#9c36b5`)
 2. in excalidraw, draw a rectangle around each region to make an image
 3. add and bind text to each rectangle, put it in the top left, not overlapping any content
 4. save the `.excalidraw` file to `images/<project>/` (see `images/example/`)
