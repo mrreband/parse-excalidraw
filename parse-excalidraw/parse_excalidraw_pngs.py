@@ -13,6 +13,8 @@ import numpy as np  # numpy>=1.24.0
 from PIL import Image
 import sys
 
+Image.MAX_IMAGE_PIXELS = None  # suppress decompression bomb guard - inputs are trusted local exports
+
 
 def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     """Convert hex color string to RGB tuple."""
