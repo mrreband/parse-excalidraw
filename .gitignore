@@ -15,3 +15,7 @@ test/
 # generated PNGs (rendered and parsed outputs share this naming convention)
 *_dark.png
 *_light.png
+
+# per-project source files (use git add -f for examples)
+*.excalidraw
+images/*/*.sh
