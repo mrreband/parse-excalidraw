@@ -25,11 +25,11 @@ node render.mjs --theme=dark foo.excalidraw foo_dark.png
 ### Python (parse)
 
 ```sh
-# from parse-excalidraw/
-uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o output/] [--color #9c36b5] [--dry-run]
+# from an images/ subfolder (or anywhere)
+uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o output/] [--color #9c36b5] [--dry-run]
 
 # from repo root (transform_svg.py scans images/ relative to cwd)
-python parse-excalidraw/transform_svg.py
+uv run --project parse-excalidraw python parse-excalidraw/transform_svg.py
 ```
 
 ### Per-project shell scripts
