@@ -32,3 +32,22 @@ Using key_color rgb: (156, 54, 181) (hex ##9c36b5)); bg_rgb: (255, 255, 255), th
 make preview.md...
     - saved preview.md
 ```
+
+---
+
+## example output files:
+
+- rendered (step 1 output):
+  - [rendered/example_dark.png](./rendered/example_dark.png)
+  - [rendered/example_light.png](./rendered/example_light.png)
+- parsed (step 2 output):
+  - [parsed/launchpad_mini_mk3_dark.png](./parsed/launchpad_mini_mk3_dark.png)
+  - [parsed/launchpad_mini_mk3_light.png](./parsed/launchpad_mini_mk3_light.png)
+  - [parsed/launchpad_mini_mk3_full_dark.png](./parsed/launchpad_mini_mk3_full_dark.png)
+  - [parsed/launchpad_mini_mk3_full_light.png](./parsed/launchpad_mini_mk3_full_light.png)
+  - [parsed/modded_mini_mk3_dark.png](./parsed/modded_mini_mk3_dark.png)
+  - [parsed/modded_mini_mk3_light.png](./parsed/modded_mini_mk3_light.png)
+  - [parsed/launchpad_mini_mk3_programmer_mode_dark.png](./parsed/launchpad_mini_mk3_programmer_mode_dark.png)
+  - [parsed/launchpad_mini_mk3_programmer_mode_light.png](./parsed/launchpad_mini_mk3_programmer_mode_light.png)
+- preview (step 3 output):
+  - [preview.md](./preview.md)
