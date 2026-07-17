@@ -1,5 +1,5 @@
 [project]
-name = "svgs"
+name = "parse-excalidraw"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
