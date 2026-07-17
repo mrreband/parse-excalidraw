@@ -1,0 +1,14 @@
+{
+  "name": "render-excalidraw",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@excalidraw/utils": "latest",
+    "canvas": "^3.0.0",
+    "jsdom": "^29.0.0",
+    "path2d": "^0.3.3"
+  }
+}
