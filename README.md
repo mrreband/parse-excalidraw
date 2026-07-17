@@ -13,7 +13,7 @@ render, parse, and crop images from Excalidraw files
    bash ../render_and_parse.sh <file>.excalidraw
    ```
 
-rendered pngs land next to the `.excalidraw` file; cropped outputs land in `images/<project>/output/`.
+rendered pngs land next to the `.excalidraw` file; cropped outputs land in `images/<project>/parsed/`.
 
 ---
 
@@ -29,10 +29,10 @@ node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.pn
 
 ## `parse-excalidraw/`
 
-parse `.excalidraw` json + a png (exported by render-excalidraw) to find the key-colored rectangles and crop them to `output/`.
+parse `.excalidraw` json + a png (exported by render-excalidraw) to find the key-colored rectangles and crop them to `parsed/`.
 
 ```sh
-cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o output/] [--color #9c36b5]
+cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--color #9c36b5]
 ```
 
 ---

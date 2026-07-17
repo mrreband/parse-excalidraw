@@ -276,7 +276,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("json_file", type=Path, help="Excalidraw JSON file")
     parser.add_argument("image_file", type=Path, help="Exported PNG image")
-    parser.add_argument("-o", "--output", type=Path, default=Path("output"), help="Output directory (default: output)")
+    parser.add_argument("-o", "--output", type=Path, default=Path("parsed"), help="Output directory (default: parsed)")
     parser.add_argument( "--color", default="#9c36b5", help="Hex color to treat as metadata (default: #9c36b5)")
     parser.add_argument( "--dry-run", action="store_true", help="Print what would be done without saving")
     args = parser.parse_args()

@@ -12,8 +12,9 @@ EXCALIDRAW="$1"
 STEM="${EXCALIDRAW%.excalidraw}"
 KEY_COLOR="${KEY_COLOR:-#9c36b5}"
 
-node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=dark  "$EXCALIDRAW" "${STEM}_dark.png"
-node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=light "$EXCALIDRAW" "${STEM}_light.png"
+mkdir -p rendered
+node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=dark  "$EXCALIDRAW" "rendered/${STEM}_dark.png"
+node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=light "$EXCALIDRAW" "rendered/${STEM}_light.png"
 
-uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "${STEM}_dark.png"  --color "$KEY_COLOR"
-uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "${STEM}_light.png" --color "$KEY_COLOR"
+uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "rendered/${STEM}_dark.png"  --color "$KEY_COLOR" -o parsed
+uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "rendered/${STEM}_light.png" --color "$KEY_COLOR" -o parsed
