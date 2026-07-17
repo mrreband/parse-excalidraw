@@ -11,3 +11,7 @@ wheels/
 
 output/
 test/
+
+# generated PNGs (rendered and parsed outputs share this naming convention)
+*_dark.png
+*_light.png
