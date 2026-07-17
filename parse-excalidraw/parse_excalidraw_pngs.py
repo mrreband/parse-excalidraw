@@ -22,6 +22,7 @@ script:
 import colorsys
 import json
 from pathlib import Path
+import numpy as np  # numpy>=1.24.0
 from PIL import Image
 import sys
 
@@ -105,11 +106,9 @@ def get_color_counts(img: Image.Image) -> dict[tuple[int, int, int], int]:
     """Count occurrences of each color in the image."""
     if img.mode != "RGB":
         img = img.convert("RGB")
-    data = img.getdata()
-    color_counts = {}
-    for px in data:
-        color_counts[px] = color_counts.get(px, 0) + 1
-    return color_counts
+    arr = np.array(img).reshape(-1, 3)
+    colors, counts = np.unique(arr, axis=0, return_counts=True)
+    return {tuple(int(c) for c in color): int(count) for color, count in zip(colors, counts)}
 
 
 def detect_background(img: Image.Image) -> tuple[tuple[int, int, int], str]:
@@ -137,6 +136,29 @@ def print_color_counts(img: Image.Image, exclude_grey: bool = True):
         print(f"  {color}: {count}")
 
 
+def rgb_to_hsv_np(arr: np.ndarray) -> np.ndarray:
+    """
+    Vectorized RGB→HSV matching colorsys.rgb_to_hsv
+
+    :param arr: (N, 3) float32 in [0,1].
+    :type arr: np.ndarray
+    :return: Returns (N, 3)
+    :rtype: np.ndarray
+    """
+    r, g, b = arr[:, 0], arr[:, 1], arr[:, 2]
+    maxc = np.maximum(np.maximum(r, g), b)
+    minc = np.minimum(np.minimum(r, g), b)
+    diff = maxc - minc
+    s = np.where(maxc > 0, diff / maxc, 0.0)
+    h = np.zeros(len(r), dtype=np.float32)
+    nz = diff > 0
+    mr, mg, mb = nz & (maxc == r), nz & (maxc == g), nz & (maxc == b)
+    h[mr] = ((g[mr] - b[mr]) / diff[mr]) % 6 / 6
+    h[mg] = (2.0 + (b[mg] - r[mg]) / diff[mg]) / 6
+    h[mb] = (4.0 + (r[mb] - g[mb]) / diff[mb]) / 6
+    return np.stack([h, s, maxc], axis=1)
+
+
 def replace_color(img: Image.Image, old_rgb: tuple, new_rgba: tuple, hue_tolerance: float = 0, min_saturation: float = 0.1) -> Image.Image:
     """
     :param hue_tolerance: max hue angle difference in degrees (0-360) to count as a match;
@@ -147,25 +169,18 @@ def replace_color(img: Image.Image, old_rgb: tuple, new_rgba: tuple, hue_toleran
     target_h, _, _ = colorsys.rgb_to_hsv(old_rgb[0] / 255, old_rgb[1] / 255, old_rgb[2] / 255)
     hue_tolerance_normalized = hue_tolerance / 360
     rgba = img.convert("RGBA")
-    data = rgba.getdata()
-    new_data = []
-    replaced_count = 0
-    for px in data:
-        r, g, b = px[:3]
-        h, s, _ = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-        hue_diff = min(abs(h - target_h), 1 - abs(h - target_h))  # circular distance
-        if s >= min_saturation and hue_diff <= hue_tolerance_normalized:
-            new_data.append(new_rgba)
-            replaced_count += 1
-        else:
-            new_data.append(px)
-
-    # print(f"    - replaced {replaced_count} pixels with {new_rgba} (hue_tolerance={hue_tolerance}°, min_saturation={min_saturation}) ")
+    arr = np.array(rgba)
+    rgb_f = arr[:, :, :3].reshape(-1, 3).astype(np.float32) / 255.0
+    hsv = rgb_to_hsv_np(rgb_f)
+    h, s = hsv[:, 0], hsv[:, 1]
+    hue_diff = np.minimum(np.abs(h - target_h), 1 - np.abs(h - target_h))
+    mask = (s >= min_saturation) & (hue_diff <= hue_tolerance_normalized)
+    replaced_count = int(mask.sum())
     if replaced_count == 0:
         raise ValueError(f"no pixels replaced with {new_rgba}; check hue_tolerance={hue_tolerance}° and min_saturation={min_saturation}")
-
-    rgba.putdata(new_data)
-    return rgba
+    mask_2d = mask.reshape(arr.shape[:2])
+    arr[mask_2d] = new_rgba
+    return Image.fromarray(arr, "RGBA")
 
 
 def transform_coordinates(excalidraw_x: float, excalidraw_y: float, excalidraw_w: float, excalidraw_h: float, canvas_bounds: dict, image_size: tuple[int, int]) -> tuple[int, int, int, int]:
@@ -247,7 +262,7 @@ def process_boxes(json_path: Path, image_path: Path, output_dir: Path, key_color
     bg_rgb, theme = bg if bg else (None, None)
     boxes_and_text = find_boxes_and_text(elements, key_color_str)
 
-    print(f"Using key_color rgb: {key_color_rgb} (hex #{key_color_str})); bg_rgb: {bg_rgb}, theme: {theme}\n")
+    print(f"Using key_color rgb: {key_color_rgb} (hex #{key_color_str})); bg_rgb: {bg_rgb}, theme: {theme}")
 
     metadata = inspect_coordinates(json_path, image_path)
     canvas_bounds = metadata["canvas_bounds"]
