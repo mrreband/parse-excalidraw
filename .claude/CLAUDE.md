@@ -63,5 +63,5 @@ Converts SVG `<path>` elements into Excalidraw `freedraw` elements and writes `.
 
 ## Key color convention
 
-`#9c36b5` (purple) is used as the metadata color for crop-region rectangles and their labels. It must not appear elsewhere in the diagram content.
+`#9c36b5` ("grape") is used as the metadata color for crop-region rectangles and their labels. It must not appear elsewhere in the diagram content.
 

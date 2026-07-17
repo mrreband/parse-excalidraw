@@ -2,7 +2,7 @@
 """
 parse an excalidraw file
 
-- find key-colored rectangles (default key_color = excalidraw purple #9c36b5)
+- find key-colored rectangles (default key_color = excalidraw "grape" #9c36b5)
 - crop their regions from an exported png
 - save cropped regions as new pngs
 """

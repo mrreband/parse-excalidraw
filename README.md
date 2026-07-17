@@ -4,7 +4,7 @@
 
 ## workflow
 
-1. define a unique color to use for metadata (default = excalidraw purple `#9c36b5`)
+1. define a unique color to use for metadata (default = excalidraw "grape" `#9c36b5`)
 2. in excalidraw, draw a rectangle around each region to make an image
 3. add and bind text to each rectangle, put it in the top left, not overlapping any content
 4. save the `.excalidraw` file to `images/<project>/` (see `images/example/`)
@@ -63,7 +63,7 @@ cd parse-excalidraw && uv run python make_preview.py
 
 ## Key color
 
-`#9c36b5` (purple) marks crop-region rectangles and their labels. It must not appear elsewhere in the diagram. To use a different color, set `KEY_COLOR` before running:
+`#9c36b5` (excalidraw "grape") marks crop-region rectangles and their labels. It must not appear elsewhere in the diagram. To use a different color, set `KEY_COLOR` before running:
 
 ```sh
 KEY_COLOR="#ff0000" bash ../render_and_parse.sh <file>.excalidraw
