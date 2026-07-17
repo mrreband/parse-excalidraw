@@ -1,0 +1,2 @@
+python ../parse_excalidraw_pngs.py launchpad_mini_mk3_full.excalidraw launchpad_mini_mk3_full_dark.png
+python ../parse_excalidraw_pngs.py launchpad_mini_mk3_full.excalidraw launchpad_mini_mk3_full_light.png
