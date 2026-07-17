@@ -28,4 +28,7 @@ Using key_color rgb: (156, 54, 181) (hex ##9c36b5)); bg_rgb: (255, 255, 255), th
     - saved parsed/launchpad_mini_mk3_light.png
     - saved parsed/modded_mini_mk3_light.png
     - saved parsed/launchpad_mini_mk3_programmer_mode_light.png
+
+make preview.md...
+    - saved preview.md
 ```

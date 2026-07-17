@@ -19,3 +19,6 @@ test/
 # per-project source files (use git add -f for examples)
 *.excalidraw
 images/*/*.sh
+
+# generated per-project outputs
+images/*/preview.md
