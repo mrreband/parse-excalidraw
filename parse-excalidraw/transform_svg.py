@@ -1,3 +1,6 @@
+"""
+misc svg util functions
+"""
 import json
 import os
 import re
