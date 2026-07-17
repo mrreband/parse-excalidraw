@@ -8,14 +8,15 @@
 2. in excalidraw, draw a rectangle around each region to make an image
 3. add and bind text to each rectangle, put it in the top left, not overlapping any content
 4. save the `.excalidraw` file to `images/<project>/` (see `images/example/`)
-5. make a one-line `images/<project>/<project>.sh` and run it:
-   ```sh
-   bash ../render_and_parse.sh <file>.excalidraw
-   ```
+5. run the script: `../render_and_parse.sh /path/to/your.excalidraw`
 
-> rendered pngs land next to the `.excalidraw` file; cropped outputs land in `images/<project>/parsed/`
+## output
 
-> [example diagram with output](images/example/README.md)
+[example diagram with output](images/example/README.md)
+
+- *rendered pngs land in `images/<project>/rendered`*
+- *cropped pngs land in `images/<project>/parsed/`*
+- *preview.md lands next to the input file `images/<project>/preview.md`*
 
 ---
 

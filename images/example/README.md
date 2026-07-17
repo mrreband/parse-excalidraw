@@ -1,6 +1,6 @@
 # example
 
-[`example.excalidraw`](example.excalidraw) - sample diagram with 3+1 rectangles using the default color `#9c36b5`
+[`example.excalidraw`](example.excalidraw) - sample diagram with 3+1 rectangles using the default color `#9c36b5` ![purple.png](rendered/purple.png)
 
 ![example_dark.png](rendered/example_dark.png)
 
