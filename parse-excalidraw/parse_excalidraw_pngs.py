@@ -1,23 +1,10 @@
 #!/usr/bin/env python3
 """
-Extract boxes and associated text from Excalidraw images.
+parse an excalidraw file
 
-user workflow:
-0. define a unique color to use for metadata (e.g., #9c36b5)
-1. in excalidraw, draw a rectangle around each region to make an image
-2. add and bind text to each rectangle, put it in the top left, not overlapping any content
-3. from the hamburger menu, choose "Export Image" and save as PNG
-4. save the .excalidraw file
-5. run the script: `python extract_boxes.py /path/to/excalidraw/file.excalidraw /path/to/exported-image.png`
-
-script:
-1. Parse Excalidraw JSON to find rectangles with color #9c36b5
-2. For each rectangle, find the associated text element
-3. Load the exported PNG image
-4. Detect background color, detect light or dark theme
-5. Crop to rectangle bounds
-6. Remove text by making that color transparent
-7. Save cropped image using the text and theme as filename
+- find key-colored rectangles (default key_color = excalidraw purple #9c36b5)
+- crop their regions from an exported png
+- save cropped regions as new pngs
 """
 import colorsys
 import json
