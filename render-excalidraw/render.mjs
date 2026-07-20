@@ -98,8 +98,9 @@ if (themeArg === "light") {
     appState.exportWithDarkMode = false;
 }
 
+const elements = data.elements.filter(el => el.type !== "frame");
 const canvas = await exportToCanvas({
-    elements: data.elements,
+    elements,
     appState,
     files: data.files ?? {},
 });

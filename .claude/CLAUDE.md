@@ -26,7 +26,7 @@ node render.mjs --theme=dark foo.excalidraw foo_dark.png
 
 ```sh
 # from an images/ subfolder (or anywhere)
-uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o output/] [--color #9c36b5] [--dry-run]
+uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o output/] [--dry-run]
 
 # from repo root (transform_svg.py scans images/ relative to cwd)
 uv run --project parse-excalidraw python parse-excalidraw/transform_svg.py
@@ -50,18 +50,19 @@ Polyfills browser globals (via `jsdom` + `canvas`) so `@excalidraw/utils` can ru
 
 Main parsing script. Workflow:
 
-1. Load `.excalidraw` JSON; find rectangles whose `strokeColor` matches the key color (`#9c36b5` by default)
-2. For each rectangle, find its bound text element (also key-colored) — text content becomes the output filename
+1. Load `.excalidraw` JSON; find all `frame` elements (non-deleted)
+2. For each frame, resolve its output filename: use `frame.name` if set, else the top-left-most text element inside the frame converted to snake_case, else the frame ID
 3. Detect background color + theme (dark/light) from corner pixels of the exported PNG
-4. Call `replace_color()` once on the full image to erase the key color (replacing it with the background color), using HSV hue matching with tolerance to catch anti-aliased pixels
-5. Compute canvas→pixel coordinate transform from the element bounding box vs image size
-6. Crop each region and save as `<text>_<theme>.png`
+4. Compute canvas→pixel coordinate transform from the non-frame element bounding box vs image size
+5. Crop each frame region and save as `<name>_<theme>.png`
+
+Frame borders are excluded from the exported PNG by filtering them out in `render.mjs` before calling `exportToCanvas`.
 
 ### images/transform_svg.py
 
 Converts SVG `<path>` elements into Excalidraw `freedraw` elements and writes `.excalidrawlib` files. Uses `svgpathtools` to sample arc-length-uniform points along each subpath. All subpaths from one SVG share a `groupId` so they move as a unit in Excalidraw.
 
-## Key color convention
+## Frame convention
 
-`#9c36b5` ("grape") is used as the metadata color for crop-region rectangles and their labels. It must not appear elsewhere in the diagram content.
+Crop regions are defined using Excalidraw **frame** elements. Name each frame in the Excalidraw UI to set the output filename. If a frame has no name, the top-left-most text element inside it is used (converted to snake_case); if there are none, the frame ID is used as a fallback.
 
