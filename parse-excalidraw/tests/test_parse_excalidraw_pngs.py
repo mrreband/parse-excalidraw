@@ -73,10 +73,12 @@ def test_resolve_frame_name_fallback():
 # --- transform_coordinates ---
 
 def test_transform_coordinates_basic():
+    # PNG is 420x220: canvas 200x100 at scale=2, plus 10px padding on each side (2*10=20)
     canvas_bounds = {"min_x": 0, "max_x": 200, "min_y": 0, "max_y": 100, "width": 200, "height": 100}
-    image_size = (400, 200)  # 2x scale
+    image_size = (420, 220)
     x, y, w, h = transform_coordinates(50, 25, 100, 50, canvas_bounds, image_size)
-    assert x == 100   # 50 * 2
-    assert y == 50    # 25 * 2
-    assert w == 250   # 100 * 2 + 50
-    assert h == 150   # 50 * 2 + 50
+    # export_scale = (420-20)/200 = 2.0, (220-20)/100 = 2.0
+    assert x == 110   # 50 * 2 + 10 (padding)
+    assert y == 60    # 25 * 2 + 10 (padding)
+    assert w == 200   # 100 * 2
+    assert h == 100   # 50 * 2

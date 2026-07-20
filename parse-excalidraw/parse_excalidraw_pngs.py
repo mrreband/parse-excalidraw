@@ -71,14 +71,25 @@ def inspect_coordinates(json_path: Path, image_path: Path) -> dict:
     max_y = float("-inf")
 
     for el in elements:
-        if el["type"] == "frame" or el.get("isDeleted"):
+        if el.get("isDeleted"):
             continue
         x, y = el.get("x", 0), el.get("y", 0)
-        w, h = el.get("width", 0), el.get("height", 0)
-        min_x = min(min_x, x)
-        max_x = max(max_x, x + w)
-        min_y = min(min_y, y)
-        max_y = max(max_y, y + h)
+        pts = el.get("points")
+        if pts:
+            # points are relative offsets from (x, y); use them for actual visual bounds
+            # (e.g. upward-going lines have points [[0,0],[0,-h]], so y+h would be wrong)
+            xs = [x + p[0] for p in pts]
+            ys = [y + p[1] for p in pts]
+            min_x = min(min_x, min(xs))
+            max_x = max(max_x, max(xs))
+            min_y = min(min_y, min(ys))
+            max_y = max(max_y, max(ys))
+        else:
+            w, h = el.get("width", 0), el.get("height", 0)
+            min_x = min(min_x, x)
+            max_x = max(max_x, x + w)
+            min_y = min(min_y, y)
+            max_y = max(max_y, y + h)
 
     return {
         "image_size": (image_width, image_height),
@@ -108,24 +119,29 @@ def detect_background(img: Image.Image) -> tuple[tuple[int, int, int], str]:
     return bg_rgb, theme
 
 
+EXCALIDRAW_EXPORT_PADDING = 10  # px added on each side by exportToCanvas (DEFAULT_EXPORT_PADDING)
+
+
 def transform_coordinates(excalidraw_x: float, excalidraw_y: float, excalidraw_w: float, excalidraw_h: float, canvas_bounds: dict, image_size: tuple[int, int]) -> tuple[int, int, int, int]:
     """
     Transform Excalidraw canvas coordinates to image pixel coordinates.
 
     Returns (x_pixel, y_pixel, width_pixel, height_pixel) in image space.
-    Optionally insets by half the stroke width to exclude the border.
+    Accounts for the 10px padding exportToCanvas adds on each side.
     """
     image_width, image_height = image_size
     canvas_width = canvas_bounds["width"]
     canvas_height = canvas_bounds["height"]
 
-    scale_x = image_width / canvas_width if canvas_width > 0 else 1
-    scale_y = image_height / canvas_height if canvas_height > 0 else 1
+    pad = EXCALIDRAW_EXPORT_PADDING
+    # scale from canvas coords to pixels, excluding the padding border
+    scale_x = (image_width - 2 * pad) / canvas_width if canvas_width > 0 else 1
+    scale_y = (image_height - 2 * pad) / canvas_height if canvas_height > 0 else 1
 
-    x_pixel = int((excalidraw_x - canvas_bounds["min_x"]) * scale_x)
-    y_pixel = int((excalidraw_y - canvas_bounds["min_y"]) * scale_y)
-    width_pixel = int(excalidraw_w * scale_x) + 50
-    height_pixel = int(excalidraw_h * scale_y) + 50
+    x_pixel = int((excalidraw_x - canvas_bounds["min_x"]) * scale_x + pad)
+    y_pixel = int((excalidraw_y - canvas_bounds["min_y"]) * scale_y + pad)
+    width_pixel = int(excalidraw_w * scale_x)
+    height_pixel = int(excalidraw_h * scale_y)
 
     return x_pixel, y_pixel, width_pixel, height_pixel
 
