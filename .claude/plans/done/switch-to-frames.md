@@ -143,3 +143,42 @@ Run with: `uv run --project parse-excalidraw pytest parse-excalidraw/tests/`
 3. Run without `--dry-run`, confirm cropped PNGs saved with correct basenames
 4. Confirm the exported PNG has no frame borders (no thin rectangle lines visible)
 5. Run `uv run --project parse-excalidraw pytest parse-excalidraw/tests/ -v`
+
+---
+
+## Debrief
+
+### Divergences from plan
+
+**Step 100 (render.mjs)** diverged significantly. The plan said to filter frame elements out of `exportToCanvas`. This was implemented first, but post-implementation debugging revealed that frames in existing diagrams often have no children (`frameId=null` on all content elements — they were drawn visually inside frames but never formally assigned). This meant frames extended beyond the content-derived bounding box, causing the rendered PNG to be too small to contain the full frame crop region. The fix: instead of filtering frames, keep them in `exportToCanvas` but suppress visual rendering via `appState.frameRendering = { enabled: false }`. This ensures the PNG is sized to include the full frame extent.
+
+**Step 400 (inspect_coordinates)** also diverged. The plan specified excluding frames from the bounding box. After the render.mjs approach changed to include frames, `inspect_coordinates` was updated to include them too. Additionally, a bug was found (unrelated to the plan) where `line` and `arrow` elements with upward-going `points` arrays had their bounding box computed as `y + height` instead of using the actual point extents — inflating `max_y` by hundreds of units and making `scale_y` ~40% too small.
+
+**`transform_coordinates`** was updated beyond what the plan specified: the arbitrary `+50` pixel padding was removed and replaced with proper accounting for Excalidraw's `DEFAULT_EXPORT_PADDING = 10` (added as offset to x/y, subtracted from the scale denominator).
+
+**Additional files changed** not in the plan:
+- `images/render_and_parse.sh` — removed `KEY_COLOR` variable and `--color` arg
+- `README.md` — fully rewritten to describe frames workflow
+- `parse-excalidraw/pyproject.toml` — added `[tool.pytest.ini_options] pythonpath = ["."]` to fix test imports
+- `parse-excalidraw/debug_coords.py` — created as a diagnostic tool during debugging, then deleted
+
+---
+
+## What went well / what could be improved
+
+**Went well:**
+- The Python refactor (steps 200–700) was clean and straightforward — the old functions mapped directly onto their frame-based replacements.
+- The coordinate bug (`line`/`arrow` upward points) was caught by systematic debugging rather than guesswork.
+- The `appState.frameRendering` fix is minimal and doesn't require changes to the element data.
+
+**Could have been done better:**
+- The plan's initial approach to frame rendering (filtering them out) was based on an assumption that never got verified: that the existing diagrams had properly-assigned frame children. If the user had mentioned upfront that the diagrams were built before frames existed (as overlays), the `frameRendering` approach would have been the starting point.
+- A test against a real `.excalidraw` file with a rendered PNG would have caught the coordinate scaling bug before shipping, rather than requiring a post-implementation debugging round.
+
+---
+
+## Potential extensions
+
+- **`transform_coordinates` padding**: `EXCALIDRAW_EXPORT_PADDING = 10` is hardcoded from the Excalidraw source. If Excalidraw ever changes this constant, or if the user uses `appState.exportScale != 1`, the padding may need revisiting. A more robust approach would be to write the viewBox from `exportToSvg` to a sidecar JSON in render.mjs and read it in Python — eliminating the approximation entirely.
+- **Frame name sanitization**: currently only keeps `[alnum._- ]`. Non-ASCII characters (e.g. accented names) are silently dropped. Could normalize to ASCII first.
+- **Per-frame theme override**: if a diagram mixes dark and light content, frames could carry a `customData.theme` field to override the corner-pixel detection.
