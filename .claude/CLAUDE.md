@@ -52,7 +52,7 @@ Main parsing script. Workflow:
 4. Compute canvas→pixel coordinate transform from the non-frame element bounding box vs image size
 5. Crop each frame region and save as `<name>_<theme>.png`
 
-Frame borders are excluded from the exported PNG by filtering them out in `render.mjs` before calling `exportToCanvas`.
+Frame borders are excluded from the exported PNG by filtering them out in `render.mjs` before calling `exportToCanvas`. Crops use the frame's exact canvas bounds (`x/y/width/height`), not the bounding box of the content inside — so empty space between objects and the frame edge is preserved and can be used to control padding.
 
 ## Frame convention
 

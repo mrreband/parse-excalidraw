@@ -10,6 +10,8 @@
 
 > note: frames can be nested - one image per frame (the objects to render are based on coordinates, not hierarchy)
 
+> note: blank space between an object in a frame and the frame boundary is preserved so you can control padding
+
 ## output
 
 [example diagram with output](images/example/README.md)
