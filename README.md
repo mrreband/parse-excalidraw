@@ -6,18 +6,17 @@
 
 1. in Excalidraw, draw **frames** around each region to crop (Insert → Frame, or `F`)
 2. name each frame — the name is used for output file names ([fallback logic below](#fallback-logic-for-unnamed-frames))
-3. save the `.excalidraw` file to `images/<project>/` (see `images/example/example.excalidraw`)
-4. run the script: `../render_and_parse.sh /path/to/your.excalidraw`
+3. run the script: `bash images/render_and_parse.sh /path/to/your.excalidraw`
 
-> note: frames can be nested - one image per frame, the objects to render are based on coordinates, no hierarchy
+> note: frames can be nested - one image per frame (the objects to render are based on coordinates, not hierarchy)
 
 ## output
 
 [example diagram with output](images/example/README.md)
 
-- *rendered pngs land in `images/<project>/rendered`*
-- *cropped pngs land in `images/<project>/parsed/`*
-- *preview.md lands next to the input file `images/<project>/preview.md`*
+- *rendered pngs land in `<excalidraw-dir>/rendered/`*
+- *cropped pngs land in `<excalidraw-dir>/parsed/`*
+- *preview.md lands next to the input file*
 
 ---
 
@@ -31,7 +30,7 @@ run all three scripts in sequence:
 3. [make preview.md](#parse-excalidrawmake_previewpy)
 
 ```sh
-cd images/<project> && bash ../render_and_parse.sh <file>.excalidraw
+bash images/render_and_parse.sh /path/to/your.excalidraw
 ```
 
 ---

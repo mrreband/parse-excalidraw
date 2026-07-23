@@ -8,25 +8,28 @@ if [ -z "$1" ]; then
     exit 1
 fi
 
-EXCALIDRAW="$1"
-STEM="${EXCALIDRAW%.excalidraw}"
+EXCALIDRAW="$(realpath "$1")"
+EXCALIDRAW_DIR="$(dirname "$EXCALIDRAW")"
+STEM="$(basename "${EXCALIDRAW%.excalidraw}")"
+RENDERED="$EXCALIDRAW_DIR/rendered"
+PARSED="$EXCALIDRAW_DIR/parsed"
 
-mkdir -p rendered
+mkdir -p "$RENDERED" "$PARSED"
 
 echo "render $EXCALIDRAW (dark)..."
-node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=dark  "$EXCALIDRAW" "rendered/${STEM}_dark.png"
+node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=dark  "$EXCALIDRAW" "$RENDERED/${STEM}_dark.png"
 
 echo "render $EXCALIDRAW (light)..."
-node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=light "$EXCALIDRAW" "rendered/${STEM}_light.png"
+node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=light "$EXCALIDRAW" "$RENDERED/${STEM}_light.png"
 
 echo ""
-echo "parse rendered/${STEM}_dark.png..."
-uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "rendered/${STEM}_dark.png" -o parsed
+echo "parse $RENDERED/${STEM}_dark.png..."
+uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "$RENDERED/${STEM}_dark.png" -o "$PARSED"
 
 echo ""
-echo "parse rendered/${STEM}_light.png..."
-uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "rendered/${STEM}_light.png" -o parsed
+echo "parse $RENDERED/${STEM}_light.png..."
+uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/parse_excalidraw_pngs.py" "$EXCALIDRAW" "$RENDERED/${STEM}_light.png" -o "$PARSED"
 
 echo ""
 echo "make preview.md..."
-uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/make_preview.py"
+(cd "$EXCALIDRAW_DIR" && uv run --project "$ROOT_DIR/parse-excalidraw" python "$ROOT_DIR/parse-excalidraw/make_preview.py")
