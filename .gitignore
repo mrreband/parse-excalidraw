@@ -22,3 +22,5 @@ images/*/*.sh
 
 # generated per-project outputs
 images/*/preview.md
+
+scratchpad/
