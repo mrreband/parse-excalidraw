@@ -25,7 +25,7 @@ node render.mjs --theme=dark foo.excalidraw foo_dark.png
 ### Python (parse)
 
 ```sh
-uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o output/] [--dry-run]
+uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
 ```
 
 ### Per-project shell scripts
