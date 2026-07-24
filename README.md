@@ -7,7 +7,7 @@
 1. make some diagrams in [Excalidraw](https://excalidraw.com/)
 2. draw ***frames*** around each region render as a new image (Insert → Frame, or `F`)
 3. give each frame a name, to be used for output file names ([fallback logic below](#fallback-logic-for-unnamed-frames))
-4. run the script: `bash images/render_and_parse.sh /path/to/your.excalidraw`
+4. run the script: `bash render_and_parse.sh /path/to/your.excalidraw`
 
 ## output
 
@@ -40,7 +40,7 @@ run all three scripts in sequence:
 3. [make preview.md](#parse-excalidrawmake_previewpy)
 
 ```sh
-bash images/render_and_parse.sh [--frames] /path/to/your.excalidraw
+bash render_and_parse.sh [--frames] /path/to/your.excalidraw
 ```
 
 ---
@@ -50,12 +50,11 @@ bash images/render_and_parse.sh [--frames] /path/to/your.excalidraw
 export the full `.excalidraw` to png via nodejs `@excalidraw/utils`
 
 ```sh
-node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
-```
+# shell script
+bash render.sh [--frames] /path/to/your.excalidraw
 
-```sh
-# `images/render.sh`
-bash images/render.sh [--frames] /path/to/your.excalidraw
+# node direct
+node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
 ```
 
 ### `parse-excalidraw/parse_excalidraw_pngs.py`
@@ -63,12 +62,11 @@ bash images/render.sh [--frames] /path/to/your.excalidraw
 parse `.excalidraw` json + a png (exported by render-excalidraw) to find frame elements and crop them to `parsed/`
 
 ```sh
-cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
-```
+# shell script
+bash parse.sh /path/to/your.excalidraw
 
-```sh
-# `images/parse.sh`
-bash images/parse.sh /path/to/your.excalidraw
+# uv direct
+cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
 ```
 
 ### `parse-excalidraw/make_preview.py`
@@ -78,7 +76,6 @@ make a preview.md with `<picture>` theme-switching HTML for dark/light image pai
 ```sh
 cd parse-excalidraw && uv run python make_preview.py
 ```
-
 
 ---
 

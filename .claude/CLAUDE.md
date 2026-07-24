@@ -32,13 +32,13 @@ uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalid
 
 ```sh
 # full pipeline (render + parse)
-bash images/render_and_parse.sh [--frames] /path/to/file.excalidraw
+bash render_and_parse.sh [--frames] /path/to/file.excalidraw
 
 # render only (both themes) — useful for running with --frames independently
-bash images/render.sh [--frames] /path/to/file.excalidraw
+bash render.sh [--frames] /path/to/file.excalidraw
 
 # parse only — re-parse existing rendered outputs without re-rendering
-bash images/parse.sh /path/to/file.excalidraw
+bash parse.sh /path/to/file.excalidraw
 ```
 
 Per-project scripts (e.g. `images/launchpad_mini_mk3/launchpad_mini_mk3.sh`) are thin wrappers that call `render_and_parse.sh`.
