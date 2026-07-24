@@ -83,11 +83,12 @@ function applyDarkModeFilter(canvas) {
 // --- arg parsing ---
 const args = argv.slice(2);
 const themeArg = args.find((a) => a.startsWith("--theme="))?.split("=")[1];
+const showFrames = args.includes("--frames");
 const positional = args.filter((a) => !a.startsWith("--"));
 const [inputFile, outputFile] = positional;
 
 if (!inputFile || !outputFile) {
-    console.error("Usage: node render.mjs [--theme=dark|light] <file.excalidraw> <output.png>");
+    console.error("Usage: node render.mjs [--theme=dark|light] [--frames] <file.excalidraw> <output.png>");
     exit(1);
 }
 
@@ -98,9 +99,10 @@ if (themeArg === "light") {
     appState.exportWithDarkMode = false;
 }
 
-// suppress frame borders/labels but keep them in the element list so they contribute
-// to the canvas bounding box (frames often extend beyond their content elements)
-appState.frameRendering = { enabled: false };
+// suppress frame borders/labels by default; --frames re-enables them
+if (!showFrames) {
+    appState.frameRendering = { enabled: false };
+}
 const canvas = await exportToCanvas({
     elements: data.elements,
     appState,

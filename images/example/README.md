@@ -2,7 +2,7 @@
 
 [`example.excalidraw`](example.excalidraw) - sample diagram with 2+1 frames:
 
-![example excalidraw](example.excalidraw.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="example_excalidraw_dark.png"><source media="(prefers-color-scheme: light)" srcset="example_excalidraw_dark.png"><img alt="example" src="example_excalidraw_dark.png"></picture>
 
 ---
 
