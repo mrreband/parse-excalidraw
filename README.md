@@ -4,13 +4,10 @@
 
 ## workflow
 
-1. in Excalidraw, draw **frames** around each region to crop (Insert → Frame, or `F`)
-2. name each frame — the name is used for output file names ([fallback logic below](#fallback-logic-for-unnamed-frames))
-3. run the script: `bash images/render_and_parse.sh /path/to/your.excalidraw`
-
-> note: frames can be nested - one image per frame (the objects to render are based on coordinates, not hierarchy)
-
-> note: blank space between an object in a frame and the frame boundary is preserved so you can control padding
+1. make some diagrams in [Excalidraw](https://excalidraw.com/)
+2. draw ***frames*** around each region render as a new image (Insert → Frame, or `F`)
+3. give each frame a name, to be used for output file names ([fallback logic below](#fallback-logic-for-unnamed-frames))
+4. run the script: `bash images/render_and_parse.sh /path/to/your.excalidraw`
 
 ## output
 
@@ -19,6 +16,10 @@
 - *rendered pngs land in `<excalidraw-dir>/rendered/`*
 - *cropped pngs land in `<excalidraw-dir>/parsed/`*
 - *preview.md lands next to the input file*
+
+> note: frames can be nested - one image per frame (the objects to render are based on coordinates, not hierarchy)
+
+> note: any blank space between an object in a frame and the frame boundary is preserved so you can control padding
 
 ---
 
@@ -39,7 +40,7 @@ bash images/render_and_parse.sh /path/to/your.excalidraw
 
 ### `render-excalidraw/render.mjs`
 
-export `.excalidraw` to png via nodejs `@excalidraw/utils`
+export the full `.excalidraw` to png via nodejs `@excalidraw/utils`
 
 ```sh
 node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
@@ -66,7 +67,7 @@ cd parse-excalidraw && uv run python make_preview.py
 
 ## fallback logic for unnamed frames
 
-> For frames with no name, use the following for output file name:
->    1. use the top-left-most text element in the frame (if any), (convert to snake_case)
->    2. fallback on frame ID as a last resort
+For frames with no name, use the following for output file name:
+   1. use the top-left-most text element in the frame (if any), (convert to snake_case)
+   2. fallback on frame ID as a last resort
 
