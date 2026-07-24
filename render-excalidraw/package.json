@@ -1,6 +1,7 @@
 {
   "name": "render-excalidraw",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "description": "export excalidraw diagrams as images",
   "type": "module",
   "scripts": {
     "render": "node render.mjs"

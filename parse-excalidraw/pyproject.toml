@@ -1,7 +1,7 @@
 [project]
 name = "parse-excalidraw"
-version = "1.0.0"
-description = "Add your description here"
+version = "1.0.1"
+description = "parse and crop images that are exported from excalidraw"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
