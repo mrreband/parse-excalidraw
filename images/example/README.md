@@ -6,7 +6,6 @@
 
 ---
 
-
 [`example.sh`](example.sh) - script to render and parse:
 
 ```sh
@@ -46,7 +45,7 @@ make preview.md...
   - [parsed/launchpad_mini_mk3_light.png](./parsed/launchpad_mini_mk3_light.png)
   - [parsed/launchpad_mini_mk3_full_dark.png](./parsed/launchpad_mini_mk3_full_dark.png)
   - [parsed/launchpad_mini_mk3_full_light.png](./parsed/launchpad_mini_mk3_full_light.png)
-  - [parsed/modded_mini_mk3_dark.png](./parsed/modded_mini_mk3_dark.png)
-  - [parsed/modded_mini_mk3_light.png](./parsed/modded_mini_mk3_light.png)
+  - [parsed/modded_mini_mk3_dark.png](./parsed/modded_mini_mk3_dark.png) (automatically named from text in the frame)
+  - [parsed/modded_mini_mk3_light.png](./parsed/modded_mini_mk3_light.png) (automatically named from text in the frame)
 - preview (step 3 output):
   - [preview.md](./preview.md)
