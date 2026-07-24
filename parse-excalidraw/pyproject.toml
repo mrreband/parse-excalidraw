@@ -1,6 +1,6 @@
 [project]
 name = "parse-excalidraw"
-version = "0.1.0"
+version = "1.0.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -9,3 +9,6 @@ dependencies = [
     "pillow>=10.0.0",
     "numpy>=1.24.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

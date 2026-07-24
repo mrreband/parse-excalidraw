@@ -1,33 +1,33 @@
 # example
 
-[`example.excalidraw`](example.excalidraw) - sample diagram with 3+1 rectangles using the default color `#9c36b5` ![grape.png](rendered/grape.png)
+[`example.excalidraw`](example.excalidraw) - sample diagram with 2+1 frames:
 
-![example_dark.png](rendered/example_dark.png)
+![example excalidraw](example.excalidraw.png)
+
+---
 
 [`example.sh`](example.sh) - script to render and parse:
 
 ```sh
 > ./example.sh
-rendering example.excalidraw (dark)...
+render example.excalidraw (dark)...
 Saved: rendered/example_dark.png
-rendering example.excalidraw (light)...
+render example.excalidraw (light)...
 Saved: rendered/example_light.png
 
-parsing rendered/example_dark.png...
-Using key_color rgb: (156, 54, 181) (hex ##9c36b5)); bg_rgb: (18, 18, 18), theme: dark
-*** Found 4 box(es) with color #9c36b5 ***
-    - saved parsed/launchpad_mini_mk3_full_dark.png
+parse rendered/example_dark.png...
+bg_rgb: (18, 18, 18), theme: dark
+*** Found 3 frame(s) ***
     - saved parsed/launchpad_mini_mk3_dark.png
     - saved parsed/modded_mini_mk3_dark.png
-    - saved parsed/launchpad_mini_mk3_programmer_mode_dark.png
+    - saved parsed/launchpad_mini_mk3_full_dark.png
 
-parsing rendered/example_light.png...
-Using key_color rgb: (156, 54, 181) (hex ##9c36b5)); bg_rgb: (255, 255, 255), theme: light
-*** Found 4 box(es) with color #9c36b5 ***
-    - saved parsed/launchpad_mini_mk3_full_light.png
+parse rendered/example_light.png...
+bg_rgb: (255, 255, 255), theme: light
+*** Found 3 frame(s) ***
     - saved parsed/launchpad_mini_mk3_light.png
     - saved parsed/modded_mini_mk3_light.png
-    - saved parsed/launchpad_mini_mk3_programmer_mode_light.png
+    - saved parsed/launchpad_mini_mk3_full_light.png
 
 make preview.md...
     - saved preview.md
@@ -45,9 +45,7 @@ make preview.md...
   - [parsed/launchpad_mini_mk3_light.png](./parsed/launchpad_mini_mk3_light.png)
   - [parsed/launchpad_mini_mk3_full_dark.png](./parsed/launchpad_mini_mk3_full_dark.png)
   - [parsed/launchpad_mini_mk3_full_light.png](./parsed/launchpad_mini_mk3_full_light.png)
-  - [parsed/modded_mini_mk3_dark.png](./parsed/modded_mini_mk3_dark.png)
-  - [parsed/modded_mini_mk3_light.png](./parsed/modded_mini_mk3_light.png)
-  - [parsed/launchpad_mini_mk3_programmer_mode_dark.png](./parsed/launchpad_mini_mk3_programmer_mode_dark.png)
-  - [parsed/launchpad_mini_mk3_programmer_mode_light.png](./parsed/launchpad_mini_mk3_programmer_mode_light.png)
+  - [parsed/modded_mini_mk3_dark.png](./parsed/modded_mini_mk3_dark.png) (automatically named from text in the frame)
+  - [parsed/modded_mini_mk3_light.png](./parsed/modded_mini_mk3_light.png) (automatically named from text in the frame)
 - preview (step 3 output):
   - [preview.md](./preview.md)

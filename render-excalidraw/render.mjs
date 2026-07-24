@@ -98,6 +98,9 @@ if (themeArg === "light") {
     appState.exportWithDarkMode = false;
 }
 
+// suppress frame borders/labels but keep them in the element list so they contribute
+// to the canvas bounding box (frames often extend beyond their content elements)
+appState.frameRendering = { enabled: false };
 const canvas = await exportToCanvas({
     elements: data.elements,
     appState,

@@ -4,19 +4,29 @@
 
 ## workflow
 
-1. define a unique color to use for metadata (default ![grape.png](images/example/rendered/grape.png) excalidraw "grape" `#9c36b5`)
-2. in excalidraw, draw a rectangle around each region to make an image
-3. add and bind text to each rectangle, put it in the top left, not overlapping any content
-4. save the `.excalidraw` file to `images/<project>/` (see `images/example/`)
-5. run the script: `../render_and_parse.sh /path/to/your.excalidraw`
+1. make some diagrams in [Excalidraw](https://excalidraw.com/)
+2. draw ***frames*** around each region render as a new image (Insert → Frame, or `F`)
+3. give each frame a name, to be used for output file names ([fallback logic below](#fallback-logic-for-unnamed-frames))
+4. run the script: `bash images/render_and_parse.sh /path/to/your.excalidraw`
 
 ## output
 
 [example diagram with output](images/example/README.md)
 
-- *rendered pngs land in `images/<project>/rendered`*
-- *cropped pngs land in `images/<project>/parsed/`*
-- *preview.md lands next to the input file `images/<project>/preview.md`*
+- *rendered pngs land in `<excalidraw-dir>/rendered/`*
+- *cropped pngs land in `<excalidraw-dir>/parsed/`*
+- *preview.md lands next to the input file*
+
+> note: frames can be nested - one image per frame (the objects to render are based on coordinates, not hierarchy)
+
+> note: any blank space between an object in a frame and the frame boundary is preserved so you can control padding
+
+---
+
+## requirements
+
+- **Node.js** + **npm** — for `render-excalidraw/`; run `npm install` once after cloning. Excalidraw is a browser-based React app, so rendering requires either a real browser or browser API polyfills — this repo uses the latter via `jsdom` + `node-canvas`
+- **Python ≥ 3.13** + **uv** — for `parse-excalidraw/`; deps are installed automatically on first `uv run`
 
 ---
 
@@ -30,14 +40,14 @@ run all three scripts in sequence:
 3. [make preview.md](#parse-excalidrawmake_previewpy)
 
 ```sh
-cd images/<project> && bash ../render_and_parse.sh <file>.excalidraw
+bash images/render_and_parse.sh /path/to/your.excalidraw
 ```
 
 ---
 
 ### `render-excalidraw/render.mjs`
 
-export `.excalidraw` to png via nodejs `@excalidraw/utils`
+export the full `.excalidraw` to png via nodejs `@excalidraw/utils`
 
 ```sh
 node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
@@ -45,26 +55,26 @@ node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.pn
 
 ### `parse-excalidraw/parse_excalidraw_pngs.py`
 
-parse `.excalidraw` json + a png (exported by render-excalidraw) to find the key-colored rectangles and crop them to `parsed/`
+parse `.excalidraw` json + a png (exported by render-excalidraw) to find frame elements and crop them to `parsed/`
 
 ```sh
-cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--color #9c36b5]
+cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
 ```
 
 ### `parse-excalidraw/make_preview.py`
 
-make a preview.md with <picture> theme-switching HTML for dark/light image pairs in `rendered/` and `parsed/`
+make a preview.md with `<picture>` theme-switching HTML for dark/light image pairs in `rendered/` and `parsed/`
 
 ```sh
 cd parse-excalidraw && uv run python make_preview.py
 ```
 
+
 ---
 
-## Key color
+## fallback logic for unnamed frames
 
-`#9c36b5` (excalidraw "grape") marks crop-region rectangles and their labels. It must not appear elsewhere in the diagram. To use a different color, set `KEY_COLOR` before running:
+For frames with no name, use the following for output file name:
+   1. use the top-left-most text element in the frame (if any), (convert to snake_case)
+   2. fallback on frame ID as a last resort
 
-```sh
-KEY_COLOR="#ff0000" bash ../render_and_parse.sh <file>.excalidraw
-```
