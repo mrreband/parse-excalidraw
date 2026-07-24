@@ -23,6 +23,13 @@
 
 ---
 
+## requirements
+
+- **Node.js** + **npm** — for `render-excalidraw/`; run `npm install` once after cloning. Excalidraw is a browser-based React app, so rendering requires either a real browser or browser API polyfills — this repo uses the latter via `jsdom` + `node-canvas`
+- **Python ≥ 3.13** + **uv** — for `parse-excalidraw/`; deps are installed automatically on first `uv run`
+
+---
+
 ## scripts
 
 ### `images/render_and_parse.sh`
