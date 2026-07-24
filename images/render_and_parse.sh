@@ -14,7 +14,8 @@ STEM="$(basename "${EXCALIDRAW%.excalidraw}")"
 RENDERED="$EXCALIDRAW_DIR/rendered"
 PARSED="$EXCALIDRAW_DIR/parsed"
 
-mkdir -p "$RENDERED" "$PARSED"
+mkdir -p "$RENDERED" && rm -rf "$RENDERED"/*
+mkdir -p "$PARSED" && rm -rf "$PARSED"/*
 
 echo "render $EXCALIDRAW (dark)..."
 node "$ROOT_DIR/render-excalidraw/render.mjs" --theme=dark  "$EXCALIDRAW" "$RENDERED/${STEM}_dark.png"
