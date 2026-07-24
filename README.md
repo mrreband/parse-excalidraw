@@ -40,7 +40,7 @@ run all three scripts in sequence:
 3. [make preview.md](#parse-excalidrawmake_previewpy)
 
 ```sh
-bash images/render_and_parse.sh /path/to/your.excalidraw
+bash images/render_and_parse.sh [--frames] /path/to/your.excalidraw
 ```
 
 ---
@@ -53,12 +53,22 @@ export the full `.excalidraw` to png via nodejs `@excalidraw/utils`
 node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
 ```
 
+```sh
+# `images/render.sh`
+bash images/render.sh [--frames] /path/to/your.excalidraw
+```
+
 ### `parse-excalidraw/parse_excalidraw_pngs.py`
 
 parse `.excalidraw` json + a png (exported by render-excalidraw) to find frame elements and crop them to `parsed/`
 
 ```sh
 cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
+```
+
+```sh
+# `images/parse.sh`
+bash images/parse.sh /path/to/your.excalidraw
 ```
 
 ### `parse-excalidraw/make_preview.py`
