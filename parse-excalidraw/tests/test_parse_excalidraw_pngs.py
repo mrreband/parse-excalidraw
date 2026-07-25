@@ -72,6 +72,14 @@ def test_resolve_frame_name_from_text():
     assert result == "button_press"
 
 
+def test_resolve_frame_name_from_text_strips_slash():
+    # slashes in text content are stripped (subdirs only apply to explicit frame names)
+    frame = make_frame(id="f1", name=None)
+    text = make_text(frame_id="f1", text="input/output", x=0, y=0)
+    result = resolve_frame_name(frame, [frame, text])
+    assert result == "inputoutput"
+
+
 def test_resolve_frame_name_picks_top_left():
     frame = make_frame(id="f1", name=None)
     t1 = make_text(id="t1", frame_id="f1", text="lower", x=0, y=50)

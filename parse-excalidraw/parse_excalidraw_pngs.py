@@ -24,9 +24,13 @@ def load_excalidraw_elements(json_path: Path) -> list[dict]:
 
 
 def _sanitize(name: str) -> str:
+    return "".join(c for c in name if c.isalnum() or c in "._- ")
+
+
+def _sanitize_path(name: str) -> str:
     # split on both slash styles, sanitize each component, rejoin — preserves `/` as a path separator
     parts = re.split(r"[/\\]", name)
-    return "/".join("".join(c for c in p if c.isalnum() or c in "._- ") for p in parts if p)
+    return "/".join(_sanitize(p) for p in parts if p)
 
 
 def resolve_frame_name(frame: dict, elements: list[dict]) -> str:
@@ -40,7 +44,7 @@ def resolve_frame_name(frame: dict, elements: list[dict]) -> str:
     """
     name = frame.get("name")
     if name:
-        return _sanitize(name)
+        return _sanitize_path(name)
 
     frame_id = frame["id"]
     text_els = [el for el in elements if el.get("type") == "text" and el.get("frameId") == frame_id and not el.get("isDeleted")]
