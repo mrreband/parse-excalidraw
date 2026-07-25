@@ -2,16 +2,25 @@
 set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+RENDERED_DIR=""
+PARSED_DIR=""
+for arg in "$@"; do
+    case "$arg" in
+        --rendered-dir=*) RENDERED_DIR="${arg#--rendered-dir=}" ;;
+        --parsed-dir=*)   PARSED_DIR="${arg#--parsed-dir=}" ;;
+    esac
+done
+
 if [ -z "$1" ]; then
-    echo "Usage: bash parse.sh <file.excalidraw>" >&2
+    echo "Usage: bash parse.sh [--rendered-dir=<path>] [--parsed-dir=<path>] <file.excalidraw>" >&2
     exit 1
 fi
 
-EXCALIDRAW="$(realpath "$1")"
+EXCALIDRAW="$(realpath "${@: -1}")"
 EXCALIDRAW_DIR="$(dirname "$EXCALIDRAW")"
 STEM="$(basename "${EXCALIDRAW%.excalidraw}")"
-RENDERED="$EXCALIDRAW_DIR/rendered"
-PARSED="$EXCALIDRAW_DIR/parsed"
+RENDERED="${RENDERED_DIR:-$EXCALIDRAW_DIR/rendered}"
+PARSED="${PARSED_DIR:-$EXCALIDRAW_DIR/parsed}"
 
 mkdir -p "$PARSED" && rm -rf "$PARSED"/*
 
