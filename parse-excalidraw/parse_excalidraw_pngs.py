@@ -7,6 +7,7 @@ parse an excalidraw file
 - save cropped regions as new pngs
 """
 import json
+import re
 from pathlib import Path
 import numpy as np  # numpy>=1.24.0
 from PIL import Image
@@ -23,7 +24,9 @@ def load_excalidraw_elements(json_path: Path) -> list[dict]:
 
 
 def _sanitize(name: str) -> str:
-    return "".join(c for c in name if c.isalnum() or c in "._- ")
+    # split on both slash styles, sanitize each component, rejoin — preserves `/` as a path separator
+    parts = re.split(r"[/\\]", name)
+    return "/".join("".join(c for c in p if c.isalnum() or c in "._- ") for p in parts if p)
 
 
 def resolve_frame_name(frame: dict, elements: list[dict]) -> str:
@@ -174,6 +177,7 @@ def process_frame(frame: dict, elements: list[dict], image: Image.Image, output_
         return
 
     try:
+        output_file.parent.mkdir(parents=True, exist_ok=True)
         crop(image, x, y, w, h).save(output_file)
         print(f"    - saved {output_file}")
     except Exception as e:

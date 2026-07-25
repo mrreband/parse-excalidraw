@@ -45,8 +45,24 @@ def test_resolve_frame_name_named():
 
 def test_resolve_frame_name_sanitizes():
     frame = make_frame(name="foo/bar:baz")
-    # slashes and colons are stripped
-    assert resolve_frame_name(frame, []) == "foobarbaz"
+    # slash preserved as path separator, colon stripped
+    assert resolve_frame_name(frame, []) == "foo/barbaz"
+
+
+def test_resolve_frame_name_backslash_normalized():
+    frame = make_frame(name="foo\\bar")
+    assert resolve_frame_name(frame, []) == "foo/bar"
+
+
+def test_resolve_frame_name_slash_path():
+    frame = make_frame(name="api/v2/overview")
+    assert resolve_frame_name(frame, []) == "api/v2/overview"
+
+
+def test_resolve_frame_name_leading_trailing_slash():
+    frame = make_frame(name="/foo/bar/")
+    # empty components from leading/trailing slashes are dropped
+    assert resolve_frame_name(frame, []) == "foo/bar"
 
 
 def test_resolve_frame_name_from_text():

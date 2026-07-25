@@ -7,9 +7,9 @@ from pathlib import Path
 
 
 def find_pairs(directory: Path) -> list[str]:
-    """find matching "_dark.png" and "_light.png" stems in the provided directory"""
-    dark = {f.stem.removesuffix("_dark") for f in directory.glob("*_dark.png")}
-    light = {f.stem.removesuffix("_light") for f in directory.glob("*_light.png")}
+    """find matching "_dark.png" and "_light.png" stems in the provided directory (recursive)"""
+    dark = {str(f.relative_to(directory)).removesuffix("_dark.png") for f in directory.rglob("*_dark.png")}
+    light = {str(f.relative_to(directory)).removesuffix("_light.png") for f in directory.rglob("*_light.png")}
     return sorted(dark & light)
 
 
