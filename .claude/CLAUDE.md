@@ -28,17 +28,17 @@ node render.mjs --theme=dark foo.excalidraw foo_dark.png
 uv run --project /path/to/parse-excalidraw python parse-excalidraw/parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
 ```
 
-### Shell scripts (images/)
+### Shell scripts
 
 ```sh
 # full pipeline (render + parse)
-bash render_and_parse.sh [--frames] /path/to/file.excalidraw
+bash render_and_parse.sh [--frames] [--rendered-dir=<path>] [--parsed-dir=<path>] /path/to/file.excalidraw
 
 # render only (both themes) — useful for running with --frames independently
-bash render.sh [--frames] /path/to/file.excalidraw
+bash render.sh [--frames] [--rendered-dir=<path>] /path/to/file.excalidraw
 
 # parse only — re-parse existing rendered outputs without re-rendering
-bash parse.sh /path/to/file.excalidraw
+bash parse.sh [--rendered-dir=<path>] [--parsed-dir=<path>] /path/to/file.excalidraw
 ```
 
 Per-project scripts (e.g. `images/launchpad_mini_mk3/launchpad_mini_mk3.sh`) are thin wrappers that call `render_and_parse.sh`.
@@ -64,4 +64,6 @@ Frame borders are excluded from the exported PNG by filtering them out in `rende
 ## Frame convention
 
 Crop regions are defined using Excalidraw **frame** elements. Name each frame in the Excalidraw UI to set the output filename. If a frame has no name, the top-left-most text element inside it is used (converted to snake_case); if there are none, the frame ID is used as a fallback.
+
+Slashes in explicit frame names create subdirectories in the output (e.g. `"api/overview"` → `parsed/api/overview_dark.png`). Subdirectory creation only applies to explicitly named frames — fallback names (text element or frame ID) always produce flat filenames.
 

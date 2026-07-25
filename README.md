@@ -13,9 +13,11 @@
 
 [example diagram with output](images/example/README.md)
 
-- *rendered pngs land in `<excalidraw-dir>/rendered/`*
-- *cropped pngs land in `<excalidraw-dir>/parsed/`*
+- *rendered pngs land in `<excalidraw-dir>/rendered/`* (override with `--rendered-dir=<path>`)
+- *cropped pngs land in `<excalidraw-dir>/parsed/`* (override with `--parsed-dir=<path>`)
 - *preview.md lands next to the input file*
+
+frame names with `/` create subdirectories in `parsed/` — e.g. `"docs/overview"` → `parsed/docs/overview_dark.png`. only applies to explicitly named frames.
 
 > note: frames can be nested - one image per frame (the objects to render are based on coordinates, not hierarchy)
 
@@ -32,7 +34,7 @@
 
 ## scripts
 
-### `images/render_and_parse.sh`
+### `render_and_parse.sh`
 
 run all three scripts in sequence:
 1. [render dark + light pngs](#render-excalidrawrendermjs)
@@ -40,7 +42,7 @@ run all three scripts in sequence:
 3. [make preview.md](#parse-excalidrawmake_previewpy)
 
 ```sh
-bash render_and_parse.sh [--frames] /path/to/your.excalidraw
+bash render_and_parse.sh [--frames] [--rendered-dir=<path>] [--parsed-dir=<path>] /path/to/your.excalidraw
 ```
 
 ---
@@ -51,7 +53,7 @@ export the full `.excalidraw` to png via nodejs `@excalidraw/utils`
 
 ```sh
 # shell script
-bash render.sh [--frames] /path/to/your.excalidraw
+bash render.sh [--frames] [--rendered-dir=<path>] /path/to/your.excalidraw
 
 # node direct
 node render-excalidraw/render.mjs --theme=<dark|light> <file.excalidraw> <out.png>
@@ -63,7 +65,7 @@ parse `.excalidraw` json + a png (exported by render-excalidraw) to find frame e
 
 ```sh
 # shell script
-bash parse.sh /path/to/your.excalidraw
+bash parse.sh [--rendered-dir=<path>] [--parsed-dir=<path>] /path/to/your.excalidraw
 
 # uv direct
 cd parse-excalidraw && uv run python parse_excalidraw_pngs.py <file.excalidraw> <image.png> [-o parsed/] [--dry-run]
